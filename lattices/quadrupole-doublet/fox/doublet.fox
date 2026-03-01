@@ -1,0 +1,40 @@
+{ Quadrupole doublet, point-to-point imaging.
+  f1 = 0.5 m, f2 = -0.8 m, spacing 0.3 m.
+  200 MeV proton. }
+
+INCLUDE 'COSY' ;
+
+PROCEDURE RUN ;
+  VARIABLE A 1 ;
+  VARIABLE F1 1 ; VARIABLE F2 1 ;
+  VARIABLE B1 1 ; VARIABLE B2 1 ;
+  VARIABLE LQ 1 ;
+
+  OV 5 2 0 ;
+  RP 200 1.00728 1 ;
+
+  A := 0.05 ;
+  F1 := 0.5 ; F2 := -0.8 ;
+  LQ := 0.1 ;
+  B1 := CONS(CHIM)*A/F1 ;
+  B2 := CONS(CHIM)*A/F2 ;
+
+  { 2 m + Q1 + 0.3 m + Q2 + 3 m }
+  UM ;
+  DL 2.0 ;
+  MQ LQ B1 A ;
+  DL 0.3 ;
+  MQ LQ B2 A ;
+  DL 3.0 ;
+
+  WRITE 6 'Quadrupole doublet' ;
+  WRITE 6 '  M(1,1) = '&ST(ME(1,1)) ;
+  WRITE 6 '  M(3,3) = '&ST(ME(3,3)) ;
+  WRITE 6 '  M(1,2) = '&ST(ME(1,2))&' m' ;
+  WRITE 6 '  M(3,4) = '&ST(ME(3,4))&' m' ;
+  WRITE 6 ' ' ;
+  PT 5 ;
+
+ENDPROCEDURE ;
+
+RUN ; END ;

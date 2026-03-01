@@ -1,0 +1,166 @@
+{ PIMMS — Proton-Ion Medical Machine Study
+  Synchrotron for cancer therapy (CNAO, MedAustron heritage).
+  Circumference 75.24 m, 16 sector dipoles (22.5 deg each).
+  Source: xsuite/acc-models-pimms, betatron optics. }
+
+INCLUDE 'COSY' ;
+
+PROCEDURE QUAD L K1 ;
+  VARIABLE A 1 ; VARIABLE BPT 1 ;
+  A := 0.05 ; BPT := K1*CONS(CHIM)*A ;
+  IF (ABS(CONS(BPT))<1E-15) ; DL L ;
+  ELSEIF LO(1) ; MQ L BPT A ; ENDIF ;
+ENDPROCEDURE ;
+
+PROCEDURE SEXT L K2 ;
+  VARIABLE A 1 ; VARIABLE BPT 1 ;
+  A := 0.05 ; BPT := K2*CONS(CHIM)*A*A/2 ;
+  IF (ABS(CONS(BPT))<1E-15) ; DL L ;
+  ELSEIF LO(1) ; MH L BPT A ; ENDIF ;
+ENDPROCEDURE ;
+
+PROCEDURE RUN ;
+  VARIABLE MUX 1 ; VARIABLE MUY 1 ;
+  VARIABLE QX 1 ; VARIABLE QY 1 ;
+  VARIABLE BETAX 1 ; VARIABLE BETAY 1 ;
+  VARIABLE KQFA 1 ; VARIABLE KQD 1 ; VARIABLE KQFB 1 ;
+  VARIABLE KSF 1 ; VARIABLE KSD 1 ;
+  VARIABLE RB 1 ;
+
+  OV 3 2 0 ;
+  RP 250 1.00728 1 ;     {250 MeV proton}
+
+  { quadrupole strengths from betatron optics (Qx ~ 1.666) }
+  KQFA :=  3.15396E-01 ;
+  KQD  := -5.24626E-01 ;
+  KQFB :=  5.22717E-01 ;
+
+  { sextupole strengths }
+  KSF := -4.33238E-01 ;
+  KSD := -5.52276E-01 ;
+
+  { dipole: L = 1.661 m, angle = 22.5 deg, R = L/angle_rad }
+  RB := 1.661/(22.5*DEGRAD) ;
+
+  UM ;
+
+  { -- Lattice: PIMMS ring (C = 75.24 m) -- }
+  { First half: mirror-symmetric around extraction septum }
+  DL 2.2125 ;
+  QUAD 0.35 KQFA ;       {qfa.1}
+  DL 0.4195 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.4745 ;
+  QUAD 0.35 KQD ;        {qd.1}
+  DL 0.7495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2745 ;
+  QUAD 0.35 KQFA ;       {qfa.2}
+  DL 1.6875 ;
+  SEXT 0.2 KSD ;          {sd1}
+  DL 0.1125 ;
+  QUAD 0.35 KQFB ;       {qfb.1}
+  DL 0.4495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 1.1245 ;
+  QUAD 0.35 KQD ;        {qd.2}
+  DL 0.6495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2745 ;
+  QUAD 0.35 KQFB ;       {qfb.2}
+  DL 2.7 ;
+  QUAD 0.35 KQFB ;       {qfb.3}
+  DL 0.4495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.4745 ;
+  QUAD 0.35 KQD ;        {qd.3}
+  DL 0.5875 ;
+  SEXT 0.2 KSF ;          {sf1}
+  DL 0.512 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2745 ;
+  QUAD 0.35 KQFB ;       {qfb.4}
+  DL 2.0 ;
+  QUAD 0.35 KQFA ;       {qfa.3}
+  DL 0.4495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.5745 ;
+  QUAD 0.35 KQD ;        {qd.4}
+  DL 0.6495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2445 ;
+  QUAD 0.35 KQFA ;       {qfa.4}
+
+  { Long straight section with extraction sextupoles }
+  DL 0.325 ;
+  SEXT 0.2 0 ;            {se1, off}
+  DL 3.55 ;
+  SEXT 0.2 0 ;            {se2, off}
+  DL 0.325 ;
+
+  { Second half: mirror of first }
+  QUAD 0.35 KQFA ;       {qfa.5}
+  DL 0.4195 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.4745 ;
+  QUAD 0.35 KQD ;        {qd.5}
+  DL 0.7495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2745 ;
+  QUAD 0.35 KQFA ;       {qfa.6}
+  DL 1.6875 ;
+  SEXT 0.2 KSD ;          {sd2}
+  DL 0.1125 ;
+  QUAD 0.35 KQFB ;       {qfb.5}
+  DL 0.4495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 1.1245 ;
+  QUAD 0.35 KQD ;        {qd.6}
+  DL 0.6495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2745 ;
+  QUAD 0.35 KQFB ;       {qfb.6}
+  DL 2.7 ;
+  QUAD 0.35 KQFB ;       {qfb.7}
+  DL 0.4495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.4745 ;
+  QUAD 0.35 KQD ;        {qd.7}
+  DL 0.5875 ;
+  SEXT 0.2 KSF ;          {sf2}
+  DL 0.512 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2745 ;
+  QUAD 0.35 KQFB ;       {qfb.8}
+  DL 2.0 ;
+  QUAD 0.35 KQFA ;       {qfa.7}
+  DL 0.4495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.5745 ;
+  QUAD 0.35 KQD ;        {qd.8}
+  DL 0.6495 ;
+  DI RB 22.5 0.05 11.25 0 11.25 0 ;
+  DL 0.2445 ;
+  QUAD 0.35 KQFA ;       {qfa.8}
+  DL 2.3875 ;
+
+  { -- Results -- }
+  MUX := ACOS((ME(1,1)+ME(2,2))/2) ;
+  MUY := ACOS((ME(3,3)+ME(4,4))/2) ;
+  { fix ACOS branch: beta must be positive }
+  IF (ME(1,2)/SIN(MUX)<0) ; MUX := 2*PI - MUX ; ENDIF ;
+  IF (ME(3,4)/SIN(MUY)<0) ; MUY := 2*PI - MUY ; ENDIF ;
+  QX := MUX/(2*PI) ;
+  QY := MUY/(2*PI) ;
+  BETAX := ME(1,2)/SIN(MUX) ;
+  BETAY := ME(3,4)/SIN(MUY) ;
+
+  WRITE 6 'PIMMS (250 MeV proton, C = 75.24 m)' ;
+  WRITE 6 '  Qx   = '&ST(QX)&'  (fractional; full ~ 1.666)' ;
+  WRITE 6 '  Qy   = '&ST(QY) ;
+  WRITE 6 '  Bx   = '&ST(BETAX)&' m' ;
+  WRITE 6 '  By   = '&ST(BETAY)&' m' ;
+
+ENDPROCEDURE ;
+
+RUN ; END ;

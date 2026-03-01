@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.bin
+*.lis
+*.ps
+*.out
+.DS_Store

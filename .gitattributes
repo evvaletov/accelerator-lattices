@@ -1,0 +1,8 @@
+*.fox linguist-language=FOX
+*.fox text eol=lf
+*.madx text eol=lf
+*.seq text eol=lf
+*.str text eol=lf
+*.beam text eol=lf
+*.mad text eol=lf
+*.lte text eol=lf

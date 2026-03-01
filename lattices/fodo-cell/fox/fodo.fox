@@ -1,0 +1,51 @@
+{ FODO cell, 50 m, 10 GeV proton.
+  K1*L = 0.01 /m, aperture 5 cm. }
+
+INCLUDE 'COSY' ;
+
+PROCEDURE RUN ;
+  VARIABLE MUX 1 ; VARIABLE MUY 1 ;
+  VARIABLE QX 1 ; VARIABLE QY 1 ;
+  VARIABLE BETAX 1 ; VARIABLE BETAY 1 ;
+  VARIABLE ALPHAX 1 ; VARIABLE ALPHAY 1 ;
+  VARIABLE KQL 1 ;
+  VARIABLE B 1 ;
+  VARIABLE A 1 ;
+
+  OV 3 2 0 ;
+  RP 10000 1.00728 1 ;
+
+  A := 0.05 ;
+  KQL := 0.01 ;
+  B := KQL*CONS(CHIM)*A ;
+
+  { QF/2 - drift - QD - drift - QF/2 }
+  UM ;
+  MQ 0.5 B A ;
+  DL 24 ;
+  MQ 1 (-B) A ;
+  DL 24 ;
+  MQ 0.5 B A ;
+
+  MUX := ACOS((ME(1,1)+ME(2,2))/2) ;
+  MUY := ACOS((ME(3,3)+ME(4,4))/2) ;
+  QX := MUX/(2*PI) ;
+  QY := MUY/(2*PI) ;
+  BETAX :=  ME(1,2)/SIN(MUX) ;
+  BETAY :=  ME(3,4)/SIN(MUY) ;
+  ALPHAX := (ME(1,1)-ME(2,2))/(2*SIN(MUX)) ;
+  ALPHAY := (ME(3,3)-ME(4,4))/(2*SIN(MUY)) ;
+
+  WRITE 6 'FODO cell (50 m, 10 GeV proton)' ;
+  WRITE 6 '  Qx = '&ST(QX) ;
+  WRITE 6 '  Qy = '&ST(QY) ;
+  WRITE 6 '  Bx = '&ST(BETAX)&' m' ;
+  WRITE 6 '  By = '&ST(BETAY)&' m' ;
+  WRITE 6 '  Ax = '&ST(ALPHAX) ;
+  WRITE 6 '  Ay = '&ST(ALPHAY) ;
+  WRITE 6 ' ' ;
+  PT 5 ;
+
+ENDPROCEDURE ;
+
+RUN ; END ;
