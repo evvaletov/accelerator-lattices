@@ -1,0 +1,77 @@
+{ SPS — CERN Super Proton Synchrotron.
+  Proton at 450 GeV/c (LHC injection energy). C = 6911.5 m.
+  Regular FODO approximation: 108 identical cells, 8 RBEND per cell.
+  MBA/MBB dipoles: L=6.26 m, angle = 2*pi/864.
+  QF/QD quads: L=3.085 m. Q20 optics (Qx ~ 20.13, Qy ~ 20.18).
+  Source: xsuite/acc-models-sps, lhc_q20 optics. }
+
+INCLUDE 'COSY' ;
+
+PROCEDURE QUAD L K1 ;
+  VARIABLE A 1 ; VARIABLE BPT 1 ;
+  A := 0.05 ; BPT := K1*CONS(CHIM)*A ;
+  IF (ABS(CONS(BPT))<1E-15) ; DL L ;
+  ELSEIF LO(1) ; MQ L BPT A ; ENDIF ;
+ENDPROCEDURE ;
+
+PROCEDURE RUN ;
+  VARIABLE MUX 1 ; VARIABLE MUY 1 ;
+  VARIABLE QX 1 ; VARIABLE QY 1 ;
+  VARIABLE BETAX 1 ; VARIABLE BETAY 1 ;
+  VARIABLE I 1 ; VARIABLE J 1 ;
+  VARIABLE KQF 1 ; VARIABLE KQD 1 ;
+  VARIABLE RHO 1 ; VARIABLE THETA 1 ; VARIABLE ETHALF 1 ;
+
+  OV 3 2 0 ;
+  RP 449063 1.00728 1 ;
+
+  KQF :=  0.01157926643 ;
+  KQD := -0.01158101413 ;
+
+  { RBEND: L=6.26 m, 864 dipoles for 2*pi total bending.
+    Sector bend with E1 = E2 = angle/2. }
+  THETA := 360.0/864 ;
+  RHO := 6.26*864/(2*PI) ;
+  ETHALF := THETA/2 ;
+
+  UM ;
+
+  LOOP I 1 108 ;
+    { Half-cell QF->QD: half QF + 4 dipoles + half QD }
+    QUAD 1.5425 KQF ;
+    DL 0.360 ;
+    LOOP J 1 4 ;
+      DI RHO THETA 0.05 ETHALF 0 ETHALF 0 ;
+      IF (J<4) ; DL 0.390 ; ENDIF ;
+    ENDLOOP ;
+    DL 2.343 ;
+    QUAD 1.5425 KQD ;
+    { Half-cell QD->QF: half QD + 4 dipoles + half QF }
+    QUAD 1.5425 KQD ;
+    DL 0.350 ;
+    LOOP J 1 4 ;
+      DI RHO THETA 0.05 ETHALF 0 ETHALF 0 ;
+      IF (J<4) ; DL 0.390 ; ENDIF ;
+    ENDLOOP ;
+    DL 2.353 ;
+    QUAD 1.5425 KQF ;
+  ENDLOOP ;
+
+  MUX := ACOS((ME(1,1)+ME(2,2))/2) ;
+  MUY := ACOS((ME(3,3)+ME(4,4))/2) ;
+  IF (ME(1,2)/SIN(MUX)<0) ; MUX := 2*PI - MUX ; ENDIF ;
+  IF (ME(3,4)/SIN(MUY)<0) ; MUY := 2*PI - MUY ; ENDIF ;
+  QX := MUX/(2*PI) ;
+  QY := MUY/(2*PI) ;
+  BETAX := ME(1,2)/SIN(MUX) ;
+  BETAY := ME(3,4)/SIN(MUY) ;
+
+  WRITE 6 'SPS (450 GeV/c proton, C = 6911.5 m)' ;
+  WRITE 6 '  Qx(frac) = '&ST(QX)&'  (design: 0.13)' ;
+  WRITE 6 '  Qy(frac) = '&ST(QY)&'  (design: 0.18)' ;
+  WRITE 6 '  Bx = '&ST(BETAX)&' m' ;
+  WRITE 6 '  By = '&ST(BETAY)&' m' ;
+
+ENDPROCEDURE ;
+
+RUN ; END ;

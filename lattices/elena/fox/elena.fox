@@ -1,0 +1,80 @@
+{ ELENA — CERN Extra Low ENergy Antiproton ring.
+  6 sector bends (60 deg, rho = 0.927 m, E1 = E2 = 16.45 deg),
+  3 quad families, twofold superperiod. C = 30.4 m.
+  Antiproton at pc = 100 MeV/c (modeled as proton; optics identical).
+  Source: xsuite/acc-models-elena, highenergy optics. }
+
+INCLUDE 'COSY' ;
+
+PROCEDURE QUAD L K1 ;
+  VARIABLE A 1 ; VARIABLE BPT 1 ;
+  A := 0.038 ; BPT := K1*CONS(CHIM)*A ;
+  IF (ABS(CONS(BPT))<1E-15) ; DL L ;
+  ELSEIF LO(1) ; MQ L BPT A ; ENDIF ;
+ENDPROCEDURE ;
+
+PROCEDURE RUN ;
+  VARIABLE MUX 1 ; VARIABLE MUY 1 ;
+  VARIABLE QX 1 ; VARIABLE QY 1 ;
+  VARIABLE BETAX 1 ; VARIABLE BETAY 1 ;
+  VARIABLE KQ1 1 ; VARIABLE KQ2 1 ; VARIABLE KQ3 1 ;
+  VARIABLE I 1 ;
+  VARIABLE RHO 1 ;
+
+  OV 3 2 0 ;
+  FR 3 ;
+  RP 5.31 1.00728 1 ;
+
+  KQ1 :=  2.7423 ;
+  KQ2 := -1.9514 ;
+  KQ3 :=  0.6381 ;
+  RHO := 0.927 ;
+
+  UM ;
+
+  LOOP I 1 2 ;
+
+    { Long straight (injection / e-cooler) }
+    DL 4.4992 ;
+    DI RHO 60 0.038 16.45 0 16.45 0 ;
+
+    { Forward arc: Q1 - Q2 - Q3 }
+    DL 0.4996 ;
+    QUAD 0.25 KQ1 ;
+    DL 0.2232 ;
+    QUAD 0.25 KQ2 ;
+    DL 2.1232 ;
+    QUAD 0.25 KQ3 ;
+    DL 0.2996 ;
+    DI RHO 60 0.038 16.45 0 16.45 0 ;
+
+    { Reverse arc: Q3 - Q2 - Q1 }
+    DL 0.2996 ;
+    QUAD 0.25 KQ3 ;
+    DL 2.1232 ;
+    QUAD 0.25 KQ2 ;
+    DL 0.2232 ;
+    QUAD 0.25 KQ1 ;
+    DL 0.4996 ;
+    DI RHO 60 0.038 16.45 0 16.45 0 ;
+
+  ENDLOOP ;
+
+  MUX := ACOS((ME(1,1)+ME(2,2))/2) ;
+  MUY := ACOS((ME(3,3)+ME(4,4))/2) ;
+  IF (ME(1,2)/SIN(MUX)<0) ; MUX := 2*PI - MUX ; ENDIF ;
+  IF (ME(3,4)/SIN(MUY)<0) ; MUY := 2*PI - MUY ; ENDIF ;
+  QX := MUX/(2*PI) ;
+  QY := MUY/(2*PI) ;
+  BETAX := ME(1,2)/SIN(MUX) ;
+  BETAY := ME(3,4)/SIN(MUY) ;
+
+  WRITE 6 'ELENA (100 MeV/c antiproton, C = 30.4 m)' ;
+  WRITE 6 '  Qx(frac) = '&ST(QX)&'  (design: 0.37)' ;
+  WRITE 6 '  Qy(frac) = '&ST(QY)&'  (design: 0.40)' ;
+  WRITE 6 '  Bx = '&ST(BETAX)&' m' ;
+  WRITE 6 '  By = '&ST(BETAY)&' m' ;
+
+ENDPROCEDURE ;
+
+RUN ; END ;

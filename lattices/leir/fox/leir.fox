@@ -1,0 +1,130 @@
+{ LEIR — CERN Low Energy Ion Ring.
+  Pb54+ ions at 4.2 MeV/u. C = 78.54 m (= 25 pi).
+  4 arcs (90 deg each), each with split dipoles:
+    BA magnets (rho = 4.634 m, 13.8 deg) and
+    BI magnets (rho = 3.921 m, 2 x 31.2 deg).
+  Two straight section types: SS10/SS30 (QD/QF doublet + sextupoles)
+  and SS20/SS40 (QF/QD/QF triplet). E-cooler solenoids omitted.
+  Source: xsuite/acc-models-leir, injection optics. }
+
+INCLUDE 'COSY' ;
+
+PROCEDURE QUAD L K1 ;
+  VARIABLE A 1 ; VARIABLE BPT 1 ;
+  A := 0.05 ; BPT := K1*CONS(CHIM)*A ;
+  IF (ABS(CONS(BPT))<1E-15) ; DL L ;
+  ELSEIF LO(1) ; MQ L BPT A ; ENDIF ;
+ENDPROCEDURE ;
+
+PROCEDURE SEXT L K2 ;
+  VARIABLE A 1 ; VARIABLE BPT 1 ;
+  A := 0.05 ; BPT := K2*CONS(CHIM)*A*A/2 ;
+  IF (ABS(CONS(BPT))<1E-15) ; DL L ;
+  ELSEIF LO(1) ; MH L BPT A ; ENDIF ;
+ENDPROCEDURE ;
+
+PROCEDURE ARC ;
+  { 90-deg arc: BA_entrance + drift + BI_first_half + center_drift
+    + BI_second_half + drift + BA_exit.
+    BA: rho=4.634, 13.806 deg (0.241 rad), E1/E2 < 1 deg (set to 0).
+    BI: rho=3.921, 31.194 deg (0.545 rad), edge angles: ED3=5.475 deg.
+    Positive bending convention (optics independent of direction). }
+  DI 4.634 13.806 0.05 0.663 0 0.859 0 ;
+  DL 0.01575 ;
+  DI 3.921 31.194 0.05 0 0 5.475 0 ;
+  DL 0.14598 ;
+  DI 3.921 31.194 0.05 5.475 0 0 0 ;
+  DL 0.01575 ;
+  DI 4.634 13.806 0.05 0.859 0 0.663 0 ;
+ENDPROCEDURE ;
+
+PROCEDURE SS1030 ;
+  { Straight section based on SS10/SS30 quad layout.
+    QD1030 (K1=-1.124), QF1030 (K1=0.902), sextupoles.
+    Symmetric about the center. Half-length = 6.477 m. }
+  VARIABLE KQD 1 ; VARIABLE KQF 1 ;
+  VARIABLE KXD 1 ; VARIABLE KXF 1 ;
+  KQD := -1.124039845 ;
+  KQF :=  0.9017293213 ;
+  KXD :=  1.006595866 ;
+  KXF := -0.9513842164 ;
+  DL 1.054 ;
+  QUAD 0.517 KQD ;
+  DL 0.072 ;
+  SEXT 0.335 KXD ;
+  DL 0.074 ;
+  QUAD 0.517 KQF ;
+  DL 0.104 ;
+  SEXT 0.335 KXF ;
+  DL 6.933 ;
+  SEXT 0.335 KXF ;
+  DL 0.104 ;
+  QUAD 0.517 KQF ;
+  DL 0.074 ;
+  SEXT 0.335 KXD ;
+  DL 0.072 ;
+  QUAD 0.517 KQD ;
+  DL 1.054 ;
+ENDPROCEDURE ;
+
+PROCEDURE SS2040 ;
+  { Straight section based on SS20/SS40 quad layout.
+    Three quad families per half: QF2040, QD2040, QF2344.
+    Symmetric about center. Half-length = 6.477 m.
+    Sextupoles in SS40 have zero strength — omitted. }
+  VARIABLE KQF1 1 ; VARIABLE KQD1 1 ; VARIABLE KQF2 1 ;
+  KQF1 :=  0.3547690938 ;
+  KQD1 := -1.337320353 ;
+  KQF2 :=  0.6885537169 ;
+  DL 0.544 ;
+  QUAD 0.517 KQF1 ;
+  DL 0.403 ;
+  QUAD 0.517 KQD1 ;
+  DL 0.483 ;
+  QUAD 0.517 KQF2 ;
+  DL 6.992 ;
+  QUAD 0.517 KQF2 ;
+  DL 0.483 ;
+  QUAD 0.517 KQD1 ;
+  DL 0.403 ;
+  QUAD 0.517 KQF1 ;
+  DL 0.544 ;
+ENDPROCEDURE ;
+
+PROCEDURE RUN ;
+  VARIABLE MUX 1 ; VARIABLE MUY 1 ;
+  VARIABLE QX 1 ; VARIABLE QY 1 ;
+  VARIABLE BETAX 1 ; VARIABLE BETAY 1 ;
+  VARIABLE I 1 ;
+
+  OV 3 2 0 ;
+  FR 3 ;
+  RP 873.6 207.947 54 ;
+
+  UM ;
+
+  LOOP I 1 2 ;
+    SS1030 ;
+    ARC ;
+    SS2040 ;
+    ARC ;
+  ENDLOOP ;
+
+  MUX := ACOS((ME(1,1)+ME(2,2))/2) ;
+  MUY := ACOS((ME(3,3)+ME(4,4))/2) ;
+  IF (ME(1,2)/SIN(MUX)<0) ; MUX := 2*PI - MUX ; ENDIF ;
+  IF (ME(3,4)/SIN(MUY)<0) ; MUY := 2*PI - MUY ; ENDIF ;
+  QX := MUX/(2*PI) ;
+  QY := MUY/(2*PI) ;
+  BETAX := ME(1,2)/SIN(MUX) ;
+  BETAY := ME(3,4)/SIN(MUY) ;
+
+  WRITE 6 'LEIR (Pb54+ at 4.2 MeV/u, C = 78.54 m)' ;
+  WRITE 6 '  Qx(frac) = '&ST(QX) ;
+  WRITE 6 '  Qy(frac) = '&ST(QY) ;
+  WRITE 6 '  Bx = '&ST(BETAX)&' m' ;
+  WRITE 6 '  By = '&ST(BETAY)&' m' ;
+
+ENDPROCEDURE ;
+
+RUN ; END ;
