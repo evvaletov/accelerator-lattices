@@ -1,0 +1,23 @@
+title: Accelerator Lattices
+description: >-
+  A curated collection of particle accelerator lattice definitions
+  in MAD-X, COSY INFINITY, Elegant, and Bmad formats.
+baseurl: /accelerator-lattices
+url: https://evvaletov.github.io
+theme: minima
+
+author:
+  name: Eremey Valetov
+
+github_username: evvaletov
+
+header_pages:
+  - index.md
+  - formats.md
+  - tools.md
+  - references.md
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

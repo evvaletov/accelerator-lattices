@@ -1,0 +1,58 @@
+/* Catalog table */
+table.catalog {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.92em;
+
+  th, td {
+    padding: 0.45em 0.7em;
+    border: 1px solid #ddd;
+    text-align: left;
+  }
+
+  th {
+    background: #f5f5f5;
+    font-weight: 600;
+  }
+
+  tr:nth-child(even) td {
+    background: #fafafa;
+  }
+}
+
+/* Machine parameter infobox */
+table.machine-params {
+  width: auto;
+  min-width: 360px;
+  border-collapse: collapse;
+  margin: 1em 0 1.5em;
+
+  th, td {
+    padding: 0.35em 0.8em;
+    border: 1px solid #ddd;
+  }
+
+  th {
+    background: #f5f5f5;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+    width: 1%;
+  }
+}
+
+.machine-subtitle {
+  color: #555;
+  font-size: 1.1em;
+  margin-top: -0.5em;
+}
+
+/* Code blocks */
+pre, code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+div.highlight {
+  margin: 1em 0;
+}

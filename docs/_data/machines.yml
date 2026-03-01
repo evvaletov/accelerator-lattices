@@ -1,0 +1,146 @@
+- id: fodo-cell
+  name: FODO Cell
+  full_name: FODO Cell
+  type: Textbook example
+  lab: ~
+  circumference: 50.0
+  circumference_unit: m (cell)
+  particle: Proton
+  energy: "10 GeV"
+  source: ~
+  has_cosy: true
+  has_madx: false
+  ref_key: berz_mapmethods
+
+- id: quadrupole-doublet
+  name: Quadrupole Doublet
+  full_name: Quadrupole Doublet
+  type: Textbook example
+  lab: ~
+  circumference: ~
+  particle: Proton
+  energy: "200 MeV"
+  source: ~
+  has_cosy: true
+  has_madx: false
+  ref_key: berz_intro
+
+- id: elena
+  name: ELENA
+  full_name: Extra Low ENergy Antiproton Ring
+  type: Antiproton decelerator
+  lab: CERN
+  circumference: 30.4
+  circumference_unit: m
+  particle: Antiproton
+  energy: "100 MeV/c"
+  tunes_design: "2.37 / 1.40"
+  source: xsuite/acc-models-elena
+  has_cosy: true
+  has_madx: true
+  ref_key: elena_cdr
+
+- id: leir
+  name: LEIR
+  full_name: Low Energy Ion Ring
+  type: Ion accumulator
+  lab: CERN
+  circumference: 78.54
+  circumference_unit: m
+  particle: Pb54+
+  energy: "4.2 MeV/u"
+  tunes_design: "1.82 / 2.72"
+  source: xsuite/acc-models-leir
+  has_cosy: true
+  has_madx: true
+  ref_key: leir_chanel
+
+- id: pimms
+  name: PIMMS
+  full_name: Proton-Ion Medical Machine Study
+  type: Medical synchrotron
+  lab: CERN
+  circumference: 75.24
+  circumference_unit: m
+  particle: Proton
+  energy: "250 MeV"
+  tunes_design: "1.67 / 1.72"
+  source: xsuite/acc-models-pimms
+  has_cosy: true
+  has_madx: true
+  ref_key: pimms_part1
+
+- id: sps
+  name: SPS
+  full_name: Super Proton Synchrotron
+  type: Synchrotron
+  lab: CERN
+  circumference: 6911.5
+  circumference_unit: m
+  particle: Proton
+  energy: "450 GeV/c"
+  tunes_design: "20.13 / 20.18"
+  source: xsuite/acc-models-sps
+  has_cosy: true
+  has_madx: true
+  ref_key: sps_cern
+
+- id: alba
+  name: ALBA
+  full_name: ALBA Synchrotron Light Source
+  type: Synchrotron light source
+  lab: ALBA, Barcelona
+  circumference: 268.8
+  circumference_unit: m
+  particle: Electron
+  energy: "3 GeV"
+  tunes_design: "18.18 / 8.37"
+  source: MAD-X examples
+  has_cosy: false
+  has_madx: true
+  ref_key: ~
+
+- id: ps-booster
+  name: PS Booster
+  full_name: Proton Synchrotron Booster
+  type: Synchrotron
+  lab: CERN
+  circumference: 157.08
+  circumference_unit: m
+  particle: Proton
+  energy: "160 MeV"
+  tunes_design: "4.17 / 4.23"
+  source: xsuite/acc-models-psb
+  has_cosy: false
+  has_madx: true
+  ref_key: ~
+
+- id: lhc
+  name: LHC
+  full_name: Large Hadron Collider
+  type: Collider
+  lab: CERN
+  circumference: 26658.9
+  circumference_unit: m
+  particle: Proton
+  energy: "6.5 TeV"
+  tunes_design: "64.31 / 59.32"
+  source: ~
+  has_cosy: false
+  has_madx: false
+  placeholder: true
+  ref_key: ~
+
+- id: chromaticity-correction
+  name: Chromaticity Correction
+  full_name: FODO Cell with Sextupole Chromaticity Correction
+  type: Textbook example
+  lab: ~
+  circumference: ~
+  particle: Proton
+  energy: ~
+  source: ~
+  has_cosy: false
+  has_madx: false
+  placeholder: true
+  ref_key: ~
